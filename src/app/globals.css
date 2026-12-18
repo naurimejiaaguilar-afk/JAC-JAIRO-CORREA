@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jac-blue: #1d4ed8;
+  --color-jac-blue-dark: #0b2c6f;
+  --color-jac-red: #e02b20;
+  --color-jac-yellow: #ffd400;
+  --color-jac-green: #0f7a3d;
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+.card-shadow {
+  box-shadow: 0 18px 45px -20px rgba(15, 23, 42, 0.35);
+}
+
+.grain {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 212, 0, 0.16), transparent 45%),
+    radial-gradient(circle at 82% 0%, rgba(29, 78, 216, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(15, 122, 61, 0.14), transparent 45%);
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* evita el zoom automático en iOS */
+}
+
+/* ------------------------- Sistema de botones --------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1.4rem;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.55);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.25);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.btn-primary {
+  color: #fff;
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0b2c6f 100%);
+}
+.btn-primary:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, #1e40af 0%, #1d4ed8 55%, #082357 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(11, 44, 111, 0.7);
+}
+
+.btn-accent {
+  color: #0f172a;
+  background-image: linear-gradient(135deg, #ffe259 0%, #ffd400 45%, #f5b300 100%);
+}
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(245, 179, 0, 0.75);
+}
+
+.btn-success {
+  color: #fff;
+  background-image: linear-gradient(135deg, #12a35a 0%, #0f7a3d 60%, #0b5c2e 100%);
+}
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(15, 122, 61, 0.7);
+}
+
+.btn-danger {
+  color: #fff;
+  background-image: linear-gradient(135deg, #ef4444 0%, #e02b20 60%, #b21a12 100%);
+}
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -14px rgba(224, 43, 32, 0.7);
+}
+
+.btn-outline {
+  color: #1e293b;
+  background: #fff;
+  border: 1.5px solid #d5dbe4;
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  color: #64748b;
+  background: transparent;
+  box-shadow: none;
+}
+.btn-ghost:hover:not(:disabled) {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.btn-sm {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.78rem;
+  border-radius: 0.7rem;
+}
+
+/* Tarjetas de acceso */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: #1d4ed8;
+  box-shadow: 0 26px 50px -24px rgba(11, 44, 111, 0.45);
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, rgba(29, 78, 216, 0.07) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.tile:hover::after {
+  opacity: 1;
+}
+
+/* Pestañas del panel administrativo */
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+  cursor: pointer;
+}
+.tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+.tab-active {
+  color: #0b2c6f;
+  background: #fff;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.6);
+}
+.tab-active:hover {
+  color: #0b2c6f;
+  background: #fff;
+}
+
+/* ---------------------- Tarjetas de acceso principal --------------------- */
+.access-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 2rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 30px 60px -30px rgba(2, 6, 23, 0.65);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.access-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 70px -30px rgba(2, 6, 23, 0.8);
+}
+.access-card:focus-visible {
+  outline: 4px solid rgba(255, 212, 0, 0.7);
+  outline-offset: 3px;
+}
+.access-card-dark {
+  background: linear-gradient(160deg, #0f172a 0%, #0b2c6f 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.access-badge {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --------------------------- Animaciones modal --------------------------- */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.modal-panel {
+  animation: modal-in 0.22s ease-out;
+}
+.modal-backdrop {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* ----------------------------- Panel admin ------------------------------- */
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  border-radius: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-align: left;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.side-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.side-link-active {
+  background: #fff;
+  color: #0b2c6f;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
+}
+.side-link-active:hover {
+  background: #fff;
+  color: #0b2c6f;
+}
+.side-count {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.14);
+}
+.side-link-active .side-count {
+  background: #e0e7ff;
+  color: #1d4ed8;
+}
