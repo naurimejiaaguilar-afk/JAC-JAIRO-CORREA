@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { getShieldPngBytes } from "@/lib/pdf/shield-png";
 import { JUNTA } from "@/lib/junta";
 import type { Affiliate } from "@/db/schema";
 import {
@@ -49,7 +48,7 @@ function wrap(text: string, font: PDFFont, size: number, maxWidth: number): stri
 
 /** Dibuja el escudo oficial de Acción Comunal Colombia (imagen oficial CC0). */
 async function drawShieldFull(pdf: PDFDocument, page: PDFPage, x: number, y: number, h: number) {
-  const pngBytes = await readFile(path.join(process.cwd(), "public", "images", "escudo-accion-comunal.png"));
+  const pngBytes = getShieldPngBytes();
   const image = await pdf.embedPng(pngBytes);
   const w = (h * 740) / 1010; // proporción original del escudo
   page.drawImage(image, { x, y, width: w, height: h });

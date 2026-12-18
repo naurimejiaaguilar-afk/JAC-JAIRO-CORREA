@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
+import { getShieldPngBytes } from "@/lib/pdf/shield-png";
 import { JUNTA } from "@/lib/junta";
 import type { Affiliate } from "@/db/schema";
 import { edadAfiliado, formatDate, formatLongDate, normalizeEstado, tiempoDeResidencia, yearsAndMonths } from "@/lib/affiliates";
@@ -64,7 +63,7 @@ export async function buildLetterPdf(affiliate: Affiliate): Promise<Uint8Array> 
   /* ----------------------------- membrete ------------------------------ */
   const shieldHeight = 92;
   const shieldWidth = (shieldHeight * 740) / 1010;
-  const shieldBytes = await readFile(path.join(process.cwd(), "public", "images", "escudo-accion-comunal.png"));
+  const shieldBytes = getShieldPngBytes();
   page.drawImage(await pdf.embedPng(shieldBytes), { x: (PAGE_W - shieldWidth) / 2, y: PAGE_H - 40 - shieldHeight, width: shieldWidth, height: shieldHeight });
 
   let y = PAGE_H - 40 - shieldHeight - 22;

@@ -4,6 +4,7 @@ import { affiliateHistory, affiliates, admins, type NewAffiliate } from "@/db/sc
 import { hashPassword } from "@/lib/auth";
 import { reconcileMemberships } from "@/db/reconcile-memberships";
 import { getAdminUsername, getInitialAdminPassword } from "@/lib/admin-config";
+import { isCloudflareWorkersRuntime } from "@/lib/runtime-env";
 
 const seedAffiliates: NewAffiliate[] = [
   {
@@ -108,6 +109,7 @@ const seedAffiliates: NewAffiliate[] = [
   },
 ];
 
+let seedCompleted = false;
 let seedPromise: Promise<void> | null = null;
 
 async function runSeed() {
@@ -165,11 +167,22 @@ async function runSeed() {
 
 /** Idempotente: conserva únicamente el administrador autorizado y prepara el libro. */
 export async function ensureSeed(): Promise<void> {
+  if (seedCompleted) return;
+  if (isCloudflareWorkersRuntime()) {
+    // En Cloudflare Workers cada petición debe abrir su propia E/S (sin compartir promesas entre peticiones).
+    await runSeed();
+    seedCompleted = true;
+    return;
+  }
   if (!seedPromise) {
-    seedPromise = runSeed().catch((error) => {
-      seedPromise = null;
-      throw error;
-    });
+    seedPromise = runSeed()
+      .then(() => {
+        seedCompleted = true;
+      })
+      .catch((error) => {
+        seedPromise = null;
+        throw error;
+      });
   }
   return seedPromise;
 }

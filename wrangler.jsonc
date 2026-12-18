@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jac-jairo-correa",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "jac-jairo-correa"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  // Variables no secretas para ejecución en Cloudflare Workers.
+  // Los secretos (`DATABASE_URL` y `JAC_ADMIN_PASSWORD`) NO se escriben aquí;
+  // se configuran con `npx wrangler secret put` o en el panel de Cloudflare.
+  "vars": {
+    "JAC_ADMIN_USERNAME": "1039697752"
+  }
+  // Si decides usar Cloudflare Hyperdrive para acelerar conexiones a PostgreSQL:
+  // "hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "REEMPLAZAR_CON_TU_HYPERDRIVE_ID"
+  //   }
+  // ]
+}
